@@ -1,5 +1,5 @@
 import {
-  CATEGORIES, PERIODS, STATUSES, RELIABILITY, APPROX_GRID, BASEMAPS, STREET_STYLE, MAP_FONT, FALLBACK_STREETS,
+  CATEGORIES, PERIODS, STATUSES, RELIABILITY, APPROX_GRID, BASEMAPS, STREET_STYLE, MAP_FONT, FALLBACK_STREETS, OFFICIAL_ATTRIBUTION,
 } from './config.js';
 
 const INDEX_URL = 'data/index.json';
@@ -643,6 +643,7 @@ function periodRow(p) {
       + `${p.period_note ? `<small class="why">Stima: ${esc(p.period_note)}</small>` : ''}</dd>`;
   }
   if (src === 'wikidata') return `<dt>Periodo</dt><dd>${esc(label)}<small class="why">Fonte: Wikidata</small></dd>`;
+  if (src.startsWith('official:')) return `<dt>Periodo</dt><dd>${esc(label)}<small class="why">Fonte: ${esc(p.period_note || 'registro ufficiale')}</small></dd>`;
   return row('Periodo', label);
 }
 
@@ -759,7 +760,7 @@ async function main() {
     new Promise((res) => map.on('load', res)),
   ]);
   state.layers = index.layers;
-  const attribution = [...new Set(index.layers.map((l) => l.attribution).filter(Boolean))].join(' · ');
+  const attribution = [...new Set([...index.layers.map((l) => l.attribution), OFFICIAL_ATTRIBUTION].filter(Boolean))].join(' · ');
   addBunkerLayers(map, attribution);
   await loadVisibleLayers();
   map.on('moveend', () => {

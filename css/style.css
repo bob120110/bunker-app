@@ -164,9 +164,10 @@ body.sidebar-closed .sidebar { margin-left: calc(-1 * var(--sidebar-w)); }
 .detail .why { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 
 .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin: 0; }
-.rel-verified { background: #d4efdf; color: #145a32; }
-.rel-partial { background: #fcf3cf; color: #7d6608; }
-.rel-unverified { background: #fadbd8; color: #78281f; }
+.rel-confirmed { background: #d4efdf; color: #145a32; }
+.rel-documented { background: #d6eaf8; color: #1b4f72; }
+.rel-probable { background: #fcf3cf; color: #7d6608; }
+.rel-report { background: #fadbd8; color: #78281f; }
 
 /* PWA */
 .install-btn {

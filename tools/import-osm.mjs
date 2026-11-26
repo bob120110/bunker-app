@@ -288,7 +288,7 @@ for (const e of raw.elements) {
     status: status(t),
     access: accessText(t),
     visibility: approximate ? 'approximate' : 'public',
-    reliability: 'partial',
+    reliability: 'probable', // C in map-ideas.pdf: crowd-mapped, not yet corroborated
     origin: 'osm',
     sources: sources(e, t),
   };

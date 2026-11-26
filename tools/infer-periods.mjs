@@ -57,7 +57,9 @@ const NAME_RULES = [
   { id: 'tobruk', period: 'ww2', re: /tobruk|tobrouk|ringstand|ringstellung/, why: 'Postazione "Tobruk", 1942–45' },
   { id: 'weltkrieg-2', period: 'ww2', re: /\b(2\.|ii\.|zweiter)\s*weltkrieg/, why: '"2. Weltkrieg" nel nome' },
   { id: 'luftschutz', period: 'ww2', countries: ['DE', 'AT'], re: /hochbunker|tiefbunker|luftschutz|winkelturm|splitterschutz|spitzbunker|einmannbunker|flakturm|\bflak|flastg|schirachbunker|flugwache/, why: 'Rifugio antiaereo o postazione contraerea tedesca, 1940–45' },
-  { id: 'atlantikwall-name', period: 'ww2', countries: ['FR', 'BE', 'NL', 'DK', 'NO'], re: /\bflak\b|encuvement|\bcuve\b|deutscher|\bwn\s?\d|\bwr\s?\d|\bstp\b|st[üu]tzpunkt|widerstandsnest|regelbau|\br\s?6\d\d\b|w[üu]rzburg|freya|mammut|maultier|seeburg|stellung/, why: 'Termini del Vallo Atlantico (Regelbau, WN, Flak…), 1942–44' },
+  // Not for Belgium: there the same German terms also name WWI bunkers (checked
+  // against the Flemish heritage inventory: 0 of 7 correct).
+  { id: 'atlantikwall-name', period: 'ww2', countries: ['FR', 'NL', 'DK', 'NO'], re: /\bflak\b|encuvement|\bcuve\b|deutscher|\bwn\s?\d|\bwr\s?\d|\bstp\b|st[üu]tzpunkt|widerstandsnest|regelbau|\br\s?6\d\d\b|w[üu]rzburg|freya|mammut|maultier|seeburg|stellung/, why: 'Termini del Vallo Atlantico (Regelbau, WN, Flak…), 1942–44' },
   { id: 'rifugio-antiaereo', period: 'ww2', countries: ['IT'], re: /antiaere/, why: 'Rifugio antiaereo, 1940–45' },
   { id: 'swiss-army', period: 'ww2', countries: ['CH'], re: /infanteriebunker|infanteriewerk|artilleriewerk|\blmg\b|unterstand|felsenwerk|infanteriekanonen/, why: 'Fortificazioni svizzere del Ridotto nazionale, per lo più 1937–45' },
   // Central and Eastern Europe
@@ -199,8 +201,11 @@ async function wikidataYears(qids) {
 
 const layers = readIndex(ROOT).layers.filter((l) => l.country);
 const files = layers.map((l) => ({ l, fc: JSON.parse(readFileSync(join(ROOT, l.file), 'utf8')) }));
+// Only periods this tool set itself are recalculated; official ones
+// ("official:…", from tools/apply-official.mjs) are left alone.
+const ownSource = (s) => s === 'wikidata' || (s || '').startsWith('inferred:');
 const undated = files.flatMap(({ fc }) => fc.features)
-  .filter((f) => f.properties.period === 'unknown' || f.properties.period_source);
+  .filter((f) => f.properties.period === 'unknown' || ownSource(f.properties.period_source));
 const previous = new Map(undated.map((f) => [f.properties.id, f.properties.period]));
 
 const wd = new Map();
@@ -254,7 +259,7 @@ console.log(`\nWould date ${total.toLocaleString('en')} of ${undated.length.toLo
 
 // What changes compared with the periods already in the files.
 const changed = [...hits.values()].flatMap(({ list }) => list).filter(({ f, period }) => previous.get(f.properties.id) !== period);
-const reset = undated.filter((f) => f.properties.period_source && ![...hits.values()].some(({ list }) => list.some((h) => h.f === f)));
+const reset = undated.filter((f) => ownSource(f.properties.period_source) && ![...hits.values()].some(({ list }) => list.some((h) => h.f === f)));
 console.log(`Compared with the current files: ${changed.length.toLocaleString('en')} sites get a new or different period, ${reset.length} earlier guesses go back to "Non specificato".`);
 const moves = changed.reduce((m, { f, period }) => { const k = `${previous.get(f.properties.id)} → ${period}`; m[k] = (m[k] || 0) + 1; return m; }, {});
 for (const [k, n] of Object.entries(moves).sort((a, b) => b[1] - a[1])) console.log(`  ${k}: ${n}`);

@@ -91,6 +91,31 @@ Name and location guesses get `period_source: "inferred:<rule>"` and a `period_n
 
 The location rules need the Natural Earth 10m coastline and land boundary lines (public domain, from [natural-earth-vector](https://github.com/nvkelso/natural-earth-vector/tree/master/geojson)). They aren't stored in this repo. **Re-importing a country resets its periods, so run this tool again after any import.**
 
+### Reliability and official registers
+Reliability follows the A–D scale proposed in `map-ideas.pdf`:
+
+| Level | Value | Meaning |
+|---|---|---|
+| A — Confermato | `confirmed` | matches a record in an official heritage register (within 25 m) |
+| B — Documentato | `documented` | specialist publications or several independent sources |
+| C — Probabile | `probable` | OpenStreetMap only: crowd-mapped, not yet corroborated |
+| D — Segnalazione | `report` | unverified report (e.g. the hand-picked list until checked) |
+
+Official registers used so far, both with open data:
+- **Historic England, National Heritage List for England (NHLE):** listed and scheduled pillboxes, bunkers, ROC posts and similar. Open Government Licence: *Contains Historic England data © Historic England*.
+- **Onroerend Erfgoed, Flemish heritage inventory:** about 1,700 bunkers, with official datings. Modellicentie gratis hergebruik / CC BY-SA 4.0.
+
+```bash
+npm install                                   # proj4, to convert Belgian coordinates
+node tools/fetch-official.mjs                 # downloads into .cache/official/ (paced, ~20 min)
+node tools/apply-official.mjs --nhle .cache/official/nhle.json --flanders .cache/official/flanders.json           # dry run
+node tools/apply-official.mjs --nhle .cache/official/nhle.json --flanders .cache/official/flanders.json --apply   # write
+```
+
+A match sets `reliability: "confirmed"` and adds a source link to the official record. Flemish matches also take the official dating as their period (`period_source: "official:onroerend-erfgoed"`). Official periods are never overwritten by `infer-periods.mjs`. The map shows the attribution for both registers.
+
+**Order after any import:** `import-osm.mjs` → `infer-periods.mjs` → `apply-official.mjs`.
+
 **License:** imported data is © OpenStreetMap contributors under the ODbL. The map shows that attribution, and the data files must stay open under the same license.
 
 | Field | Values |
@@ -99,9 +124,9 @@ The location rules need the Natural Earth 10m coastline and land boundary lines 
 | `period` | `ww1`, `interwar`, `ww2`, `cold_war`, `other`, `unknown` |
 | `status` | `museum`, `abandoned`, `reconverted`, `demolished`, `unknown` (`active` is not allowed) |
 | `visibility` | `public`, `approximate` |
-| `reliability` | `verified`, `partial`, `unverified` |
+| `reliability` | `confirmed` (A), `documented` (B), `probable` (C), `report` (D), see below |
 
-The 29 sample entries are well-known public sites, written from general knowledge. Their coordinates and sources still need checking, so they are all marked `unverified`.
+The 29 sample entries are well-known public sites, written from general knowledge. Their coordinates and sources still need checking, so they are all marked `report` (D).
 
 ## Roadmap
 1. Static map with sample data (this version).

@@ -2,5 +2,6 @@
   "name": "bunker-atlas",
   "private": true,
   "type": "module",
-  "scripts": { "validate": "node tools/validate.mjs" }
+  "scripts": { "validate": "node tools/validate.mjs" },
+  "devDependencies": { "proj4": "2.12.1" }
 }

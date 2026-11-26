@@ -26,11 +26,16 @@ export const STATUSES = {
   unknown: 'Non specificato',
 };
 
+// Reliability levels from map-ideas.pdf (A–D).
 export const RELIABILITY = {
-  verified: 'Verificato',
-  partial: 'Documentato ma incompleto',
-  unverified: 'Segnalazione da verificare',
+  confirmed: 'A — Confermato',
+  documented: 'B — Documentato',
+  probable: 'C — Probabile',
+  report: 'D — Segnalazione',
 };
+
+// Shown on the map: official registers used to confirm sites (tools/apply-official.mjs).
+export const OFFICIAL_ATTRIBUTION = 'Contains Historic England data © Historic England · © Onroerend Erfgoed (CC BY-SA 4.0)';
 
 // Grid size (degrees) used to blur "approximate" entries. ~5 km.
 export const APPROX_GRID = 0.05;
