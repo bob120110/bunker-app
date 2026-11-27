@@ -35,7 +35,8 @@ export const RELIABILITY = {
 };
 
 // Shown on the map: official registers used to confirm sites (tools/apply-official.mjs).
-export const OFFICIAL_ATTRIBUTION = 'Contains Historic England data © Historic England · © Onroerend Erfgoed (CC BY-SA 4.0)';
+// Same wording as the official layers in data/index.json, so each appears once.
+export const OFFICIAL_ATTRIBUTION = ['Contains Historic England data © Historic England', '© Onroerend Erfgoed (CC BY-SA 4.0)'];
 
 // Grid size (degrees) used to blur "approximate" entries. ~5 km.
 export const APPROX_GRID = 0.05;

@@ -6213,6 +6213,222 @@
       "count": 453,
       "attribution": "© OpenStreetMap contributors (ODbL)",
       "updated": "2026-11-17"
+    },
+    {
+      "id": "official-nhle-w8n48",
+      "country": "NHLE",
+      "file": "data/official/nhle/w8n48.geojson",
+      "bbox": [
+        -8,
+        48,
+        -6,
+        50
+      ],
+      "center": [
+        -6.316,
+        49.939
+      ],
+      "count": 10,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-w6n50",
+      "country": "NHLE",
+      "file": "data/official/nhle/w6n50.geojson",
+      "bbox": [
+        -6,
+        50,
+        -4,
+        52
+      ],
+      "center": [
+        -4.235,
+        50.565
+      ],
+      "count": 7,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-w4n50",
+      "country": "NHLE",
+      "file": "data/official/nhle/w4n50.geojson",
+      "bbox": [
+        -4,
+        50,
+        -2,
+        52
+      ],
+      "center": [
+        -2.69,
+        50.913
+      ],
+      "count": 19,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-w4n52",
+      "country": "NHLE",
+      "file": "data/official/nhle/w4n52.geojson",
+      "bbox": [
+        -4,
+        52,
+        -2,
+        54
+      ],
+      "center": [
+        -2.582,
+        53.188
+      ],
+      "count": 11,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-w4n54",
+      "country": "NHLE",
+      "file": "data/official/nhle/w4n54.geojson",
+      "bbox": [
+        -4,
+        54,
+        -2,
+        56
+      ],
+      "center": [
+        -2.607,
+        55.064
+      ],
+      "count": 12,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-w2n50",
+      "country": "NHLE",
+      "file": "data/official/nhle/w2n50.geojson",
+      "bbox": [
+        -2,
+        50,
+        0,
+        52
+      ],
+      "center": [
+        -1.095,
+        50.965
+      ],
+      "count": 29,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-w2n52",
+      "country": "NHLE",
+      "file": "data/official/nhle/w2n52.geojson",
+      "bbox": [
+        -2,
+        52,
+        0,
+        54
+      ],
+      "center": [
+        -0.915,
+        53.247
+      ],
+      "count": 29,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-w2n54",
+      "country": "NHLE",
+      "file": "data/official/nhle/w2n54.geojson",
+      "bbox": [
+        -2,
+        54,
+        0,
+        56
+      ],
+      "center": [
+        -0.999,
+        54.607
+      ],
+      "count": 15,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-e0n50",
+      "country": "NHLE",
+      "file": "data/official/nhle/e0n50.geojson",
+      "bbox": [
+        0,
+        50,
+        2,
+        52
+      ],
+      "center": [
+        0.674,
+        51.474
+      ],
+      "count": 38,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-nhle-e0n52",
+      "country": "NHLE",
+      "file": "data/official/nhle/e0n52.geojson",
+      "bbox": [
+        0,
+        52,
+        2,
+        54
+      ],
+      "center": [
+        1.032,
+        52.678
+      ],
+      "count": 19,
+      "attribution": "Contains Historic England data © Historic England",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-oe-e2n50",
+      "country": "OE",
+      "file": "data/official/oe/e2n50.geojson",
+      "bbox": [
+        2,
+        50,
+        4,
+        52
+      ],
+      "center": [
+        2.995,
+        50.977
+      ],
+      "count": 637,
+      "attribution": "© Onroerend Erfgoed (CC BY-SA 4.0)",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "official-oe-e4n50",
+      "country": "OE",
+      "file": "data/official/oe/e4n50.geojson",
+      "bbox": [
+        4,
+        50,
+        6,
+        52
+      ],
+      "center": [
+        4.524,
+        51.276
+      ],
+      "count": 316,
+      "attribution": "© Onroerend Erfgoed (CC BY-SA 4.0)",
+      "updated": "2026-11-27"
     }
   ]
 }

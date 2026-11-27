@@ -36,12 +36,14 @@ export function otherCountryIds(root, cc) {
   return ids;
 }
 
-export function writeCountry(root, cc, features, { updated }) {
+// `base`, `idPrefix` and `attribution` let other sources (official registers)
+// use the same square layout in their own folder, e.g. data/official/nhle/.
+export function writeCountry(root, cc, features, { updated, base = 'data/osm', idPrefix = 'osm', attribution = '© OpenStreetMap contributors (ODbL)' }) {
   const lc = cc.toLowerCase();
-  const dir = `data/osm/${lc}`;
+  const dir = `${base}/${lc}`;
   // Replace this country's previous files completely.
   rmSync(join(root, dir), { recursive: true, force: true });
-  rmSync(join(root, `data/osm/${lc}.geojson`), { force: true }); // old single-file layout
+  rmSync(join(root, `${base}/${lc}.geojson`), { force: true }); // old single-file layout
   mkdirSync(join(root, dir), { recursive: true });
 
   const groups = new Map();
@@ -63,13 +65,13 @@ export function writeCountry(root, cc, features, { updated }) {
       '{"type":"FeatureCollection","features":[\n' + fs.map((f) => JSON.stringify(f)).join(',\n') + '\n]}\n');
     const center = [0, 1].map((i) => round(fs.reduce((s, f) => s + f.geometry.coordinates[i], 0) / fs.length, 3));
     layers.push({
-      id: `osm-${lc}-${cellName(x, y)}`,
+      id: `${idPrefix}-${lc}-${cellName(x, y)}`,
       country: cc,
       file,
       bbox: [x, y, x + CELL, y + CELL],
       center,
       count: fs.length,
-      attribution: '© OpenStreetMap contributors (ODbL)',
+      attribution,
       updated,
     });
   }

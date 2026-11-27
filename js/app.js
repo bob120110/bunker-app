@@ -760,7 +760,7 @@ async function main() {
     new Promise((res) => map.on('load', res)),
   ]);
   state.layers = index.layers;
-  const attribution = [...new Set([...index.layers.map((l) => l.attribution), OFFICIAL_ATTRIBUTION].filter(Boolean))].join(' · ');
+  const attribution = [...new Set([...index.layers.map((l) => l.attribution), ...OFFICIAL_ATTRIBUTION].filter(Boolean))].join(' · ');
   addBunkerLayers(map, attribution);
   await loadVisibleLayers();
   map.on('moveend', () => {

@@ -38,6 +38,7 @@ To rebuild the PNG icons after changing `icons/icon.svg`, re-render it at 192, 5
 ## Data
 The data is split into layers listed in `data/index.json`:
 - `data/bunkers.geojson`: the curated list, written by hand. It is always loaded.
+- `data/official/<register>/<square>.geojson`: bunkers from official registers that OpenStreetMap lacks (Historic England, Flemish inventory), at level A.
 - `data/osm/<country>/<square>.geojson`: bunkers imported from OpenStreetMap, split into 2°×2° map squares (about 200 km), e.g. `data/osm/fr/e6n48.geojson`. Each square is listed in the index with its box, centre and count.
 
 When zoomed out (below zoom 5) the app downloads no squares. It draws one count bubble per square instead. Zooming in downloads only the squares on screen. Turning on a filter or typing a search downloads all squares once, since a filter must see every site. Downloaded squares stay available offline.
@@ -114,7 +115,16 @@ node tools/apply-official.mjs --nhle .cache/official/nhle.json --flanders .cache
 
 A match sets `reliability: "confirmed"` and adds a source link to the official record. Flemish matches also take the official dating as their period (`period_source: "official:onroerend-erfgoed"`). Official periods are never overwritten by `infer-periods.mjs`. The map shows the attribution for both registers.
 
-**Order after any import:** `import-osm.mjs` → `infer-periods.mjs` → `apply-official.mjs`.
+Official bunkers that aren't on the map yet (no site within 100 m) can be added directly at level A:
+
+```bash
+node tools/import-official.mjs --nhle .cache/official/nhle.json --flanders .cache/official/flanders.json           # dry run
+node tools/import-official.mjs --nhle .cache/official/nhle.json --flanders .cache/official/flanders.json --apply   # write
+```
+
+They're stored in `data/official/<register>/`, in the same map squares as the OpenStreetMap data, so re-importing a country never removes them. Flemish ones keep their official dating. English ones get their period from the name rules.
+
+**Order after any import:** `import-osm.mjs` → `import-official.mjs` → `infer-periods.mjs` → `apply-official.mjs`.
 
 **License:** imported data is © OpenStreetMap contributors under the ODbL. The map shows that attribution, and the data files must stay open under the same license.
 

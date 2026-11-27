@@ -83,6 +83,7 @@ const NAME_RULES = [
   { id: 'year-ww2', period: 'ww2', re: /\b19(39|4[0-5])\b/, why: 'Anno 1939–45 nel nome' },
   { id: 'year-ww1', period: 'ww1', re: /\b191[4-8]\b/, why: 'Anno 1914–18 nel nome' },
   // Western and Northern Europe
+  { id: 'world-war-1-words', period: 'ww1', re: /first world war|world war (i|1)\b|great war|premi[eè]re guerre mondiale|grande guerre|eerste wereldoorlog|prima guerra mondiale/, why: '"Prima guerra mondiale" nel nome o nella descrizione' },
   { id: 'world-war-words', period: 'ww2', re: /segunda guerra mundial|second world war|world war (ii|2)\b|\bww ?ii\b|seconde guerre mondiale|andre verdenskrig|anden verdenskrig|andra världskriget|toisen maailmansodan/, why: '"Seconda guerra mondiale" nel nome o nella descrizione' },
   { id: 'uk-older', period: 'other', countries: ['GB', 'IE'], re: /victorian|napoleonic|palmerston|martello|georgian|\b1[78]\d\d\b/, why: 'Difese vittoriane o napoleoniche, prima del 1914' },
   { id: 'uk-cold-war', period: 'cold_war', countries: ['GB'], re: /\broc\b|royal observer corps|monitoring post|nuclear|\brsg\b|regional seat|rgh?q|emergency cent|war room/, why: 'Royal Observer Corps o bunker antiatomico britannico, 1955–91' },

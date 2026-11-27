@@ -75,6 +75,7 @@ if (!ids) {
     if (!page.length || ids.length >= total) break;
     await sleep(300);
   }
+  ids = [...new Set(ids)]; // pages can overlap while the inventory changes
   writeFileSync(DIR + 'flanders-ids.json', JSON.stringify(ids));
   console.log(`Flanders: ${ids.length} ids`);
 }
