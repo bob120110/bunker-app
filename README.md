@@ -124,7 +124,9 @@ node tools/import-official.mjs --nhle .cache/official/nhle.json --flanders .cach
 
 They're stored in `data/official/<register>/`, in the same map squares as the OpenStreetMap data, so re-importing a country never removes them. Flemish ones keep their official dating. English ones get their period from the name rules.
 
-**Order after any import:** `import-osm.mjs` → `import-official.mjs` → `infer-periods.mjs` → `apply-official.mjs`.
+**Order after any import:** `import-osm.mjs` → `import-official.mjs` → `infer-periods.mjs` → `apply-official.mjs` → `source-stats.mjs`.
+
+`source-stats.mjs` writes `data/sources.json`, the figures shown on the **Fonti e metodo** page (`fonti.html`). That page explains where the data comes from, the A–D levels, how periods are estimated, the sources reviewed but not used, and the safety rules.
 
 **License:** imported data is © OpenStreetMap contributors under the ODbL. The map shows that attribution, and the data files must stay open under the same license.
 

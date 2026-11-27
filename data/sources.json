@@ -1,0 +1,250 @@
+{
+  "generated": "2026-11-27",
+  "total": 63162,
+  "reliability": {
+    "report": 29,
+    "probable": 61333,
+    "confirmed": 1800
+  },
+  "periods": {
+    "documented": 5378,
+    "wikidata": 303,
+    "official": 1444,
+    "inferred": 28658,
+    "unknown": 27379
+  },
+  "inferredRules": {
+    "vallo-alpino": 159,
+    "rifugio-antiaereo": 26,
+    "world-war-words": 108,
+    "tobruk": 838,
+    "linea-cadorna": 25,
+    "aircraft-shelter": 787,
+    "world-war-1-words": 24,
+    "year-ww2": 144,
+    "rupnik": 28,
+    "atlantikwall-coast": 9938,
+    "atlantikwall-name": 693,
+    "year-ww1": 42,
+    "maginot-name": 263,
+    "maginot-zone": 1357,
+    "civil-defence": 68,
+    "swiss-army": 315,
+    "luftschutz": 293,
+    "weltkrieg-1": 3,
+    "weltkrieg-2": 15,
+    "ijssellinie": 3,
+    "dutch-lines": 210,
+    "hollandstellung": 57,
+    "deveze": 75,
+    "pfl": 315,
+    "westwall-zone": 3418,
+    "westwall-name": 209,
+    "cold-war-military": 31,
+    "neckar-enz": 5,
+    "baltic-partisans": 11,
+    "peter-fortress": 4,
+    "missile-base": 8,
+    "latvian-riflemen": 3,
+    "baltic-interwar": 4,
+    "molotov-line": 293,
+    "cs-fortification-code": 5745,
+    "snp": 24,
+    "cs-civil-defence": 71,
+    "polish-lines": 152,
+    "kochbunker": 110,
+    "jna": 7,
+    "bizani": 5,
+    "german-gr": 15,
+    "metaxas-line": 7,
+    "albania-hoxha": 502,
+    "salpa": 99,
+    "dk-cold-war": 8,
+    "per-albin": 4,
+    "dk-old": 17,
+    "spanish-civil-war": 252,
+    "linea-p": 6,
+    "uk-1940": 1764,
+    "uk-cold-war": 95,
+    "uk-older": 3
+  },
+  "origin": {
+    "curated": 29,
+    "osm": 61991,
+    "official": 1142
+  },
+  "countries": {
+    "IT": {
+      "osm": 3432,
+      "official": 0,
+      "updated": "2026-11-12"
+    },
+    "SI": {
+      "osm": 396,
+      "official": 0,
+      "updated": "2026-11-12"
+    },
+    "FR": {
+      "osm": 10458,
+      "official": 0,
+      "updated": "2026-11-12"
+    },
+    "CH": {
+      "osm": 1542,
+      "official": 0,
+      "updated": "2026-11-12"
+    },
+    "AT": {
+      "osm": 379,
+      "official": 0,
+      "updated": "2026-11-12"
+    },
+    "NL": {
+      "osm": 2879,
+      "official": 0,
+      "updated": "2026-11-13"
+    },
+    "BE": {
+      "osm": 2063,
+      "official": 953,
+      "updated": "2026-11-13"
+    },
+    "LU": {
+      "osm": 5,
+      "official": 0,
+      "updated": "2026-11-13"
+    },
+    "DE": {
+      "osm": 9920,
+      "official": 0,
+      "updated": "2026-11-13"
+    },
+    "EE": {
+      "osm": 155,
+      "official": 0,
+      "updated": "2026-11-15"
+    },
+    "LV": {
+      "osm": 589,
+      "official": 0,
+      "updated": "2026-11-15"
+    },
+    "LT": {
+      "osm": 309,
+      "official": 0,
+      "updated": "2026-11-15"
+    },
+    "SK": {
+      "osm": 627,
+      "official": 0,
+      "updated": "2026-11-15"
+    },
+    "CZ": {
+      "osm": 6280,
+      "official": 0,
+      "updated": "2026-11-15"
+    },
+    "PL": {
+      "osm": 5764,
+      "official": 0,
+      "updated": "2026-11-15"
+    },
+    "XK": {
+      "osm": 1,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "MK": {
+      "osm": 22,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "ME": {
+      "osm": 25,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "RS": {
+      "osm": 41,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "BA": {
+      "osm": 170,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "GR": {
+      "osm": 206,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "AL": {
+      "osm": 561,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "HR": {
+      "osm": 365,
+      "official": 0,
+      "updated": "2026-11-16"
+    },
+    "PT": {
+      "osm": 62,
+      "official": 0,
+      "updated": "2026-11-17"
+    },
+    "FI": {
+      "osm": 426,
+      "official": 0,
+      "updated": "2026-11-17"
+    },
+    "SE": {
+      "osm": 467,
+      "official": 0,
+      "updated": "2026-11-17"
+    },
+    "DK": {
+      "osm": 1928,
+      "official": 0,
+      "updated": "2026-11-17"
+    },
+    "ES": {
+      "osm": 2125,
+      "official": 0,
+      "updated": "2026-11-17"
+    },
+    "NO": {
+      "osm": 7465,
+      "official": 0,
+      "updated": "2026-11-17"
+    },
+    "IE": {
+      "osm": 22,
+      "official": 0,
+      "updated": "2026-11-17"
+    },
+    "GB": {
+      "osm": 3307,
+      "official": 189,
+      "updated": "2026-11-17"
+    }
+  },
+  "registers": {
+    "nhle": {
+      "confirmed": 246,
+      "added": 189,
+      "periods": 0
+    },
+    "flanders": {
+      "confirmed": 1554,
+      "added": 953,
+      "periods": 1444
+    }
+  },
+  "visibility": {
+    "public": 61875,
+    "approximate": 1287
+  },
+  "countryCount": 31
+}

@@ -9,7 +9,7 @@
 // - OpenFreeMap style/TileJSON: network-first. They point to versioned tile
 //   URLs that change over time, so a stale cached copy would break the map.
 
-const VERSION = 'v14';
+const VERSION = 'v15';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data';
 const TILES = 'tiles';
@@ -21,6 +21,8 @@ const SHELL_FILES = [
   'css/style.css',
   'js/app.js',
   'js/config.js',
+  'fonti.html',
+  'js/fonti.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -72,8 +74,9 @@ self.addEventListener('fetch', (event) => {
   } else if (TILE_HOSTS.some((h) => url.hostname === h || url.hostname.endsWith('.' + h))) {
     event.respondWith(tileCacheFirst(req, event));
   } else if (req.mode === 'navigate') {
-    // Any page load inside the app → the cached index (keeps #id links working offline).
-    event.respondWith(networkFirst(req, SHELL, 'index.html'));
+    // Page loads: cache each page under its own address; offline, fall back to
+    // that page, else the map (keeps #id links working offline).
+    event.respondWith(networkFirst(req, SHELL, null, ['index.html', './']));
   } else {
     event.respondWith(cacheFirst(req, SHELL));
   }
@@ -89,15 +92,15 @@ async function cacheFirst(req, cacheName) {
   return res;
 }
 
-async function networkFirst(req, cacheName, fallbackPath) {
+async function networkFirst(req, cacheName, fallbackPath, offlineFallbacks = []) {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetch(req);
     if (res.ok) cache.put(fallbackPath || req, res.clone());
     return res;
   } catch (err) {
-    const hit = (await cache.match(fallbackPath || req, { ignoreSearch: true }))
-      || (fallbackPath && await cache.match('./'));
+    let hit = await cache.match(fallbackPath || req, { ignoreSearch: true });
+    for (const f of offlineFallbacks) hit ||= await cache.match(f);
     if (hit) return hit;
     throw err;
   }

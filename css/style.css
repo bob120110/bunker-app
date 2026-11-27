@@ -205,3 +205,40 @@ body.sidebar-closed .sidebar { margin-left: calc(-1 * var(--sidebar-w)); }
 @media (max-width: 480px) {
   .topbar:has(#install-app:not([hidden])) h1 { display: none; }
 }
+
+/* "Fonti e metodo" page */
+body.page { overflow: auto; height: auto; }
+body.page .topbar { position: sticky; top: 0; z-index: 5; }
+.topbar .back { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.page-body { max-width: 860px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-left)) 48px; }
+.page-body h2 { font-size: 18px; margin: 28px 0 8px; }
+.page-body h3 { font-size: 15px; margin: 0 0 6px; }
+.page-body a { color: var(--accent); }
+.page-body .lead { font-size: 16px; }
+.page-body code { font-size: 12px; background: var(--panel); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; }
+.page-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.page-body th, .page-body td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.page-body th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.page-body .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.page-body .badge { white-space: nowrap; }
+.facts { padding-left: 20px; }
+.facts li { margin: 6px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--panel); }
+.card p { margin: 0 0 8px; font-size: 14px; }
+.card dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 0; font-size: 13px; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; }
+.tools a.tool-btn, a.back-link { text-decoration: none; display: inline-block; }
+a.tool-btn { color: var(--text); }
+@media (max-width: 560px) {
+  /* Tables become stacked rows so nothing is cut off on phones. */
+  .page-body table, .page-body tbody, .page-body tr, .page-body td { display: block; width: auto; }
+  .page-body thead { display: none; }
+  .page-body tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .page-body td { border: 0; padding: 2px 0; }
+  .page-body td.num { text-align: left; font-weight: 600; }
+  .page-body td.num::before { content: 'Strutture: '; font-weight: 400; color: var(--muted); }
+}
+

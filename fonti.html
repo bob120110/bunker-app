@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fonti e metodo · Bunker Atlas</title>
+  <meta name="description" content="Da dove vengono i dati di Bunker Atlas, quanto sono affidabili e come vengono verificati.">
+  <meta name="theme-color" content="#1c2833">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <header class="topbar">
+    <a class="icon-btn back" href="./" title="Torna alla mappa" aria-label="Torna alla mappa">←</a>
+    <h1>Fonti e metodo</h1>
+  </header>
+
+  <main class="page-body">
+    <p class="lead">
+      Bunker Atlas raccoglie <strong data-stat="total">…</strong> strutture in <strong data-stat="countryCount">…</strong> paesi.
+      Per ognuna conserviamo <em>chi l'ha documentata, quando e su quali prove</em>: ogni scheda elenca le sue fonti
+      e un livello di affidabilità. Dati aggiornati al <span data-stat="generated">…</span>.
+    </p>
+
+    <section>
+      <h2>Livelli di affidabilità</h2>
+      <p>Ogni struttura ha uno dei quattro livelli proposti nel progetto:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Livello</th><th>Significato</th><th class="num">Strutture</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge rel-confirmed">A — Confermato</span></td><td>Corrisponde a una scheda di un registro ufficiale del patrimonio (entro 25 m).</td><td class="num" data-stat="reliability.confirmed">…</td></tr>
+            <tr><td><span class="badge rel-documented">B — Documentato</span></td><td>Pubblicazioni specialistiche o più fonti indipendenti.</td><td class="num" data-stat="reliability.documented">…</td></tr>
+            <tr><td><span class="badge rel-probable">C — Probabile</span></td><td>Solo OpenStreetMap: mappato da volontari, non ancora confrontato con un registro ufficiale.</td><td class="num" data-stat="reliability.probable">…</td></tr>
+            <tr><td><span class="badge rel-report">D — Segnalazione</span></td><td>Segnalazione non ancora verificata.</td><td class="num" data-stat="reliability.report">…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Periodo storico</h2>
+      <p>Il periodo viene da una fonte, è stimato oppure manca; la scheda indica sempre quale dei casi:</p>
+      <ul class="facts">
+        <li><strong data-stat="periods.official">…</strong> da un <strong>registro ufficiale</strong> (es. «Fonte: Inventaris Onroerend Erfgoed: WO I»).</li>
+        <li><strong data-stat="periods.wikidata">…</strong> da <strong>Wikidata</strong> (data di costruzione o apertura).</li>
+        <li><strong data-stat="periods.documented">…</strong> già indicati in <strong>OpenStreetMap</strong> o nell'elenco curato.</li>
+        <li><strong data-stat="periods.inferred">…</strong> <strong>stimati</strong> e segnati come <span class="tag-probable">probabile</span>, con il motivo: parole nel nome
+          (es. «Opera 205» → Vallo Alpino, «Hollandstellung» → 1916–18) o posizione (es. entro 2 km dalla costa atlantica → Vallo Atlantico).
+          Sulla mappa sono cerchi vuoti invece di punti pieni.</li>
+        <li><strong data-stat="periods.unknown">…</strong> restano «Non specificato»: meglio nessun periodo che uno inventato.</li>
+      </ul>
+      <p class="note">
+        <strong>Verifica delle stime.</strong> Confrontando 284 bunker fiamminghi con le datazioni ufficiali, i periodi di Bunker Atlas
+        coincidevano nel 92% dei casi (regola «Hollandstellung» 99%, date di OpenStreetMap 93%). Una regola che in Belgio sbagliava
+        (termini tedeschi usati anche per bunker della Prima guerra mondiale) è stata disattivata lì, e le datazioni ufficiali
+        hanno sostituito le stime.
+      </p>
+    </section>
+
+    <section>
+      <h2>Fonti utilizzate</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>OpenStreetMap</h3>
+          <p>La base della mappa: bunker, casematte e rifugi mappati dai volontari (<code>military=bunker</code> e simili) in tutti i paesi coperti.
+            I siti dentro aree militari ancora in uso sono esclusi; quelli in proprietà private sono mostrati solo in modo approssimativo.</p>
+          <dl><dt>Contributo</dt><dd><span data-stat="origin.osm">…</span> strutture, livello C finché non confermate</dd>
+            <dt>Licenza</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">ODbL</a> — © OpenStreetMap contributors</dd></dl>
+        </article>
+        <article class="card">
+          <h3>Historic England — National Heritage List for England</h3>
+          <p>Registro ufficiale inglese di edifici tutelati e monumenti classificati: pillbox, postazioni anticarro, posti del Royal Observer Corps.</p>
+          <dl><dt>Contributo</dt><dd><span data-stat="registers.nhle.confirmed">…</span> strutture confermate (livello A), di cui <span data-stat="registers.nhle.added">…</span> aggiunte perché mancanti in OpenStreetMap</dd>
+            <dt>Licenza</dt><dd><a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence</a> — Contains Historic England data © Historic England</dd></dl>
+        </article>
+        <article class="card">
+          <h3>Onroerend Erfgoed — Inventaris (Fiandre)</h3>
+          <p>Inventario fiammingo del patrimonio: circa 1.700 bunker con posizione e datazione ufficiale, soprattutto della Prima guerra mondiale nei dintorni di Ypres.</p>
+          <dl><dt>Contributo</dt><dd><span data-stat="registers.flanders.confirmed">…</span> strutture confermate, di cui <span data-stat="registers.flanders.added">…</span> aggiunte; <span data-stat="registers.flanders.periods">…</span> periodi ufficiali</dd>
+            <dt>Licenza</dt><dd><a href="https://inventaris.onroerenderfgoed.be/hergebruik" target="_blank" rel="noopener noreferrer">Modellicentie gratis hergebruik / CC BY-SA 4.0</a> — © Onroerend Erfgoed</dd></dl>
+        </article>
+        <article class="card">
+          <h3>Wikidata e Wikipedia</h3>
+          <p>Date di costruzione per i siti collegati a Wikidata; voci di Wikipedia come fonte per l'elenco curato.</p>
+          <dl><dt>Contributo</dt><dd><span data-stat="periods.wikidata">…</span> periodi</dd>
+            <dt>Licenza</dt><dd>Wikidata CC0; testi Wikipedia CC BY-SA (solo collegamenti)</dd></dl>
+        </article>
+        <article class="card">
+          <h3>Natural Earth</h3>
+          <p>Linee di costa e confini usati per le stime basate sulla posizione (Vallo Atlantico, Westwall, Linea Maginot). Non mostrato sulla mappa.</p>
+          <dl><dt>Licenza</dt><dd>Pubblico dominio</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fonti esaminate, non ancora utilizzate</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fonte</th><th>Perché non ancora</th></tr></thead>
+          <tbody>
+            <tr><td>Bundesarchiv — atlanti del Westwall (Germania)</td><td>Autorevole, ma sono carte scansionate in scala 1:25.000: si possono confrontare solo a mano.</td></tr>
+            <tr><td>Canmore — Historic Environment Scotland</td><td>Non consente l'accesso automatico ai dati.</td></tr>
+            <tr><td>BeBR — Riksantikvarieämbetet (Svezia)</td><td>Dati aperti (CC0), ma le ricerche «bunker» restituiscono soprattutto fotografie, non strutture con posizione.</td></tr>
+            <tr><td>Fornland (Europa settentrionale)</td><td>Aggregatore utile per trovare strutture, non una fonte primaria: si risale ai registri originali.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sicurezza</h2>
+      <ul class="facts">
+        <li>Nessuna installazione militare attiva: i siti dentro aree militari in uso sono esclusi e lo stato «attivo» non è ammesso.</li>
+        <li><strong data-stat="visibility.approximate">…</strong> strutture su terreni privati o con accesso vietato sono mostrate solo in modo approssimativo (circa 5 km), anche nei file scaricabili.</li>
+        <li>Per ora non sono inclusi Ucraina, Russia e Bielorussia: con la guerra in corso molti bunker potrebbero essere in uso o sensibili.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Dati aperti</h2>
+      <p>Puoi scaricare i dati della zona visibile dalla mappa («Scarica i dati», GeoJSON o CSV) oppure l'intero dataset e gli strumenti
+        su <a href="https://github.com/bob120110/bunker-app" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        I dati importati restano sotto le licenze indicate sopra: cita le fonti e mantieni aperti i dati derivati.</p>
+      <p class="note">Paesi e date di importazione: <span id="countries">…</span></p>
+    </section>
+
+    <p><a class="tool-btn back-link" href="./">← Torna alla mappa</a></p>
+  </main>
+
+  <script type="module" src="js/fonti.js"></script>
+</body>
+</html>
